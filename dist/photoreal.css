@@ -1,0 +1,25 @@
+.stage .art{width:440px;height:360px;perspective:1400px}
+.stage .art-scene{inset:0;overflow:visible}
+.photo-assembly{position:relative;width:440px;height:360px;transform-style:preserve-3d;flex-shrink:0;perspective:1200px}
+.photo-part{position:absolute;width:270px;height:270px;opacity:0;transform-style:preserve-3d;z-index:2;--x:120px;--y:80px;--r:-35deg}
+.photo-cutout{position:absolute;inset:0;display:block;background-image:var(--source);background-repeat:no-repeat;background-size:300% 100%;background-position:0% 50%;filter:drop-shadow(0 14px 15px #0005);transform-style:preserve-3d}
+.photo-part-1{left:-15px;top:62px;width:285px;height:285px;--x:-150px;--y:45px;--r:45deg}
+.photo-part-2{right:-2px;top:-20px;width:213px;height:213px;--x:100px;--y:-110px;--r:-35deg;z-index:1}
+.photo-part-2 .photo-cutout{background-position:50% 50%}
+.photo-part-3{right:-15px;bottom:-12px;width:195px;height:195px;--x:150px;--y:110px;--r:50deg;z-index:3}
+.photo-part-3 .photo-cutout{background-position:100% 50%}
+.active .photo-part{animation:photo-arrive 1.6s cubic-bezier(.16,1,.3,1) both}
+.active .photo-part-1{animation-delay:.8s}.active .photo-part-2{animation-delay:2.1s}.active .photo-part-3{animation-delay:3.4s}
+.active .photo-part .photo-cutout{animation:photo-hover 6s ease-in-out infinite alternate;animation-delay:2s}
+.active .photo-part-2 .photo-cutout{animation-delay:3.3s;animation-direction:alternate-reverse}
+.active .photo-part-3 .photo-cutout{animation-delay:4.6s}
+.photo-connections{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:450;stroke-dashoffset:450;opacity:0;filter:drop-shadow(0 0 5px var(--accent));z-index:0;pointer-events:none}
+.active .photo-connections{animation:photo-connect 1.6s 4.8s both}
+.paused .photo-part,.paused .photo-cutout,.paused .photo-connections{animation-play-state:paused!important}
+@keyframes photo-arrive{0%{opacity:0;transform:translate3d(var(--x),var(--y),-650px) rotateY(var(--r)) rotateZ(-12deg) scale(.22);filter:blur(12px)}60%{opacity:1}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0) rotateZ(0) scale(1);filter:blur(0)}}
+@keyframes photo-hover{from{transform:translate3d(0,4px,0) rotateY(-4deg) rotateZ(-2deg)}to{transform:translate3d(6px,-9px,18px) rotateY(5deg) rotateZ(2deg)}}
+@keyframes photo-connect{from{opacity:0;stroke-dashoffset:450}to{opacity:.75;stroke-dashoffset:0}}
+@media(min-width:800px){.stage .art{left:72%;scale:1.05}.titles{right:47%}}
+@media(max-width:799px){.stage .art{width:440px;height:360px;scale:.8;left:50%;top:28%}}
+@media(max-width:380px){.stage .art{scale:.7}}
+@media(prefers-reduced-motion:reduce){.photo-part{opacity:1;transform:none}.active .photo-part,.active .photo-cutout,.active .photo-connections{animation:none}.photo-connections{opacity:.6;stroke-dashoffset:0}}

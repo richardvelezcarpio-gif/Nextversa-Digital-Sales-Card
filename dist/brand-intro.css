@@ -1,0 +1,30 @@
+.brand-intro{position:relative;width:100%;height:100%;perspective:1000px;isolation:isolate;transform-style:preserve-3d}
+.intro-symbol{position:absolute;left:10%;right:10%;top:-4%;height:72%;background:url('assets/nextversa-symbol-transparent.webp') 50% 53%/120% auto no-repeat;opacity:0;filter:drop-shadow(0 0 18px #3fcfff55);z-index:2}
+.intro-wordmark{position:absolute;left:-5%;right:-5%;top:57%;height:25%;display:flex;align-items:center;justify-content:center;gap:0;font-size:clamp(27px,7.8vw,51px);font-weight:900;font-style:italic;letter-spacing:-2px;line-height:1;perspective:1000px;z-index:3;white-space:nowrap}
+.intro-letter{display:inline-block;background:linear-gradient(167deg,#fff 2%,#dfefff 26%,#698ba4 43%,#fbffff 50%,#d7e3f1 66%,#7b96b2 100%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 1px #112b47) drop-shadow(0 0 9px #52a7ff55);opacity:0;transform-origin:center;transform-style:preserve-3d}
+.intro-letter.cyan-letter{background-image:linear-gradient(160deg,#edffff 3%,#8ff4ff 29%,#22c8ff 54%,#167ccc 75%,#baf7ff);filter:drop-shadow(0 0 12px #14b9ff99)}
+.intro-tagline{position:absolute;top:85%;left:-4%;right:-4%;text-align:center;white-space:nowrap;font-size:clamp(6px,1.85vw,11px);letter-spacing:2px;font-style:italic;color:#d9f2ff;opacity:0;z-index:3}
+.intro-orbit{position:absolute;inset:13% -6%;border:1px solid #62d9ff88;border-radius:50%;transform:rotateX(65deg) rotateZ(-18deg);box-shadow:0 0 13px #399cff50;opacity:0;pointer-events:none;z-index:1}
+.intro-orbit-b{inset:3% 3%;border-color:#bb6dff88;transform:rotateX(57deg) rotateY(30deg) rotateZ(27deg);box-shadow:0 0 17px #b25cff55}
+.intro-halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse,#297bff2e,transparent 67%);opacity:0;z-index:0;pointer-events:none}
+.intro-flare{position:absolute;left:0;right:0;top:77%;height:2px;background:linear-gradient(90deg,transparent,#49d1ff,#fff,#c095ff,transparent);box-shadow:0 0 16px 4px #57bfff66;transform:scaleX(0);opacity:0;pointer-events:none;z-index:4}
+.active .intro-symbol{animation:symbol-arrive 1.8s cubic-bezier(.16,1,.3,1) .15s both,symbol-hover 6s ease-in-out 2s infinite alternate}
+.active .intro-letter{animation:letter-assemble 1.25s cubic-bezier(.16,1,.3,1) calc(.85s + var(--i)*.14s) both}
+.active .intro-tagline{animation:tagline-arrive 1.2s 2.8s both}
+.active .intro-orbit-a{animation:brand-orbit-arrive 1.7s 2s both,brand-orbit-spin 16s 3.7s linear infinite}
+.active .intro-orbit-b{animation:brand-orbit-arrive 1.7s 2.5s both,brand-orbit-spin-b 19s 4.2s linear infinite reverse}
+.active .intro-halo{animation:brand-orbit-arrive 2.4s .8s both,halo-pulse 5s 3.2s ease-in-out infinite alternate}
+.active .intro-flare{animation:brand-flare 2s 2.6s both}
+.paused .brand-intro *{animation-play-state:paused!important}
+@keyframes symbol-arrive{from{opacity:0;transform:translate3d(0,-70px,-650px) rotateY(-110deg) rotateZ(-16deg) scale(.12);filter:blur(12px) drop-shadow(0 0 30px #43baff)}65%{opacity:1}to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 18px #3fcfff55)}}
+@keyframes symbol-hover{from{translate:0 0;rotate:0deg}to{translate:0 -7px;rotate:2deg}}
+@keyframes letter-assemble{from{opacity:0;transform:translate3d(var(--dx),var(--dy),-500px) rotateY(110deg) rotateZ(-30deg) scale(.3);filter:blur(12px)}to{opacity:1;transform:translate3d(0,0,0) rotateY(0) rotateZ(0) scale(1)}}
+@keyframes tagline-arrive{from{opacity:0;transform:translateY(20px);filter:blur(6px);letter-spacing:5px}to{opacity:1;transform:none;filter:blur(0);letter-spacing:2px}}
+@keyframes brand-orbit-arrive{to{opacity:1}}
+@keyframes brand-orbit-spin{from{transform:rotateX(65deg) rotateZ(-18deg)}to{transform:rotateX(65deg) rotateZ(342deg)}}
+@keyframes brand-orbit-spin-b{from{transform:rotateX(57deg) rotateY(30deg) rotateZ(27deg)}to{transform:rotateX(57deg) rotateY(30deg) rotateZ(387deg)}}
+@keyframes brand-flare{0%{opacity:0;transform:scaleX(0)}35%{opacity:1;transform:scaleX(1.3)}100%{opacity:0;transform:scaleX(1.5)}}
+@keyframes halo-pulse{to{opacity:.45;transform:scale(1.2)}}
+@media(min-width:900px){.intro-wordmark{font-size:clamp(38px,4.25vw,58px)}.intro-tagline{font-size:10px}}
+@media(max-width:380px){.intro-wordmark{font-size:clamp(25px,8vw,32px);letter-spacing:-1.5px}.intro-tagline{font-size:6px;letter-spacing:1.3px}}
+@media(prefers-reduced-motion:reduce){.active .brand-intro *{animation:none!important;opacity:1;transform:none}.intro-flare{display:none}}

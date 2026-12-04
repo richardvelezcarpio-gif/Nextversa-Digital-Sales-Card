@@ -1,0 +1,2 @@
+/* Keep content readable even when animation scripts are delayed or unavailable. */
+.reveal{opacity:1;transform:none}

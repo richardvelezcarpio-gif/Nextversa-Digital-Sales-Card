@@ -1,0 +1,31 @@
+/* Seven pinned scenes: introduction, then the six products, then normal content. */
+.cinema{height:800svh}
+.stage{height:100svh;min-height:0;max-width:1600px;margin-inline:auto;overflow:hidden}
+header{position:fixed;inset:0 0 auto;padding:18px clamp(18px,5vw,80px);background:linear-gradient(#050611bb,transparent);pointer-events:none}header>a,header>button{pointer-events:auto}
+.stage .art{left:50%;top:15%;width:min(86vw,440px,54svh);height:auto;aspect-ratio:11/9;translate:0;rotate:0;scale:1;transform:translateX(-50%);animation:none}
+.stage .art-scene,.stage .art-scene.active{inset:0;transform:none;filter:none}
+.photo-assembly{width:100%;height:100%;flex-shrink:1}
+.photo-part{height:auto;aspect-ratio:1}
+.photo-part-1{left:0;top:17%;width:64.8%;height:auto}
+.photo-part-2{right:0;top:-2%;width:48.4%;height:auto}
+.photo-part-3{right:0;bottom:0;width:44.3%;height:auto}
+.titles{left:20px;right:20px;top:59%;height:30%;text-align:center}
+.titles h1,.titles h2{font-size:clamp(28px,6vw,42px);line-height:1.1;letter-spacing:-1.3px;margin-bottom:12px}
+.scene .kicker{font-size:12px;letter-spacing:1.7px;margin:0 0 11px}
+.scene>p:last-of-type{font-size:14px;line-height:1.5;margin:12px auto;max-width:410px}
+.scene>a.product-cta{font-size:13px;padding:10px 14px;line-height:1.35;max-width:100%}
+.timeline{left:50%;bottom:43px;transform:translateX(-50%);width:min(285px,80vw)}
+.timeline .selected span{animation:none;transform:scaleX(var(--scene-progress,0))}
+.timeline .complete span{animation:none;transform:scaleX(1)}
+.hint{left:0;bottom:12px;text-align:center;width:100%;padding:0 16px;font-size:11px}
+.stage .brand-art{inset:0}
+.brand-assembly{width:100%;height:100%}
+.brand-name,.brand-subtitle{display:none}
+.stage .brand-art .brand-space{inset:0;width:100%;height:100%;object-fit:contain;mask-image:none;-webkit-mask-image:none;box-shadow:none;border-radius:0}
+.stage .active.brand-art .brand-space{animation:original-logo-enter 2s .25s both}
+.stage .ring{inset:-4% -3%;width:auto;height:auto}.stage .r2{inset:-8% -8%}.stage .r3{inset:-13% -13%}
+@keyframes original-logo-enter{from{opacity:0;transform:translateY(35px) rotateY(-30deg) scale(.6);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(min-width:900px){.stage .art{left:72%;top:27%;width:min(39vw,480px,62svh);transform:translateX(-50%)}.titles{top:33%;left:7%;right:49%;height:45%;text-align:left}.titles h1,.titles h2{font-size:clamp(37px,4.3vw,62px)}.scene .kicker{font-size:14px}.scene>p:last-of-type{font-size:16px;margin:20px 0}.scene>a.product-cta{font-size:15px}.timeline{left:7%;transform:none;bottom:70px}.hint{left:7%;text-align:left;width:auto;bottom:34px;padding:0}}
+@media(max-width:899px) and (max-height:680px){header{padding-top:12px;padding-bottom:12px}.stage .art{top:14%;width:min(78vw,45svh)}.titles{top:54%}.titles h1,.titles h2{font-size:28px}.scene .kicker{font-size:10px;margin-bottom:7px}.scene>p:last-of-type{font-size:12px;margin:9px auto}.scene>a.product-cta{font-size:12px;padding:8px 11px}.timeline{bottom:30px}.hint{bottom:5px;font-size:10px}}
+@media(max-width:899px) and (orientation:landscape){.stage .art{left:73%;top:22%;width:42svh}.titles{left:5%;right:47%;top:26%;text-align:left}.titles h1,.titles h2{font-size:25px}.scene>p:last-of-type{margin:9px 0}.timeline{bottom:25px}.hint{bottom:3px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.stage .active.brand-art .brand-space{animation:none;opacity:1;transform:none}}

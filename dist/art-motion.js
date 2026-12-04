@@ -1,0 +1,1 @@
+const artObserver=new MutationObserver(()=>{const n=Number(document.querySelector('.stage').dataset.scene);document.querySelectorAll('.art-scene').forEach((el,i)=>{el.classList.toggle('active',i===n);el.inert=i!==n})});artObserver.observe(document.querySelector('.stage'),{attributes:true,attributeFilter:['data-scene']});
