@@ -1,0 +1,21 @@
+{
+  "name": "Nextversa Digital Card",
+  "short_name": "Nextversa",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080e1e",
+  "theme_color": "#080e1e",
+  "icons": [
+    {
+      "src": "/assets/card-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/card-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
